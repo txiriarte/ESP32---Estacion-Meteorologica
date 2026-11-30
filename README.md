@@ -11,16 +11,13 @@ El proyecto usa Expo SDK 58 (ver `package.json`).
 
 ## Preparación
 
-Prepara el archivo local y edítalo con tus valores:
+Abre `comun/config.js` y sustituye los cuatro valores de ejemplo por los tuyos antes de ejecutar o compilar la app:
 
 ```sh
 npm ci
-cp .env.example .env
 ```
 
-Configura en `.env` las variables del archivo de ejemplo.
-
-`.env` está excluido de Git. Las variables `EXPO_PUBLIC_*` se incluyen en la app compilada y pueden extraerse del APK; usa credenciales de prueba y limita los permisos de Firebase.
+No subas tus credenciales a GitHub. Los valores incluidos en la app compilada pueden extraerse del APK; usa credenciales de prueba y limita los permisos de Firebase.
 
 ## Ejecutar
 
@@ -30,7 +27,7 @@ npm start
 
 ## Compilar APK Android
 
-Inicia sesión en Expo, vincula el proyecto EAS y crea estas cuatro variables en **Project settings → Environment variables**, en el entorno `preview`. Usa visibilidad `Sensitive` para que EAS pueda insertarlas durante el bundle. Sus valores seguirán siendo accesibles desde la app compilada.
+El proyecto ya está vinculado a EAS. Después de editar `comun/config.js` con tus valores, inicia sesión y lanza la compilación:
 
 ```sh
 npx eas-cli@latest login
