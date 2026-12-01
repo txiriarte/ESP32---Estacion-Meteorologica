@@ -327,13 +327,6 @@ void procesarYEnviarDatosSensor() {
   doc["bvoc"] = iaqSensor.breathVocEquivalent;
   doc["iaq_accuracy"] = iaqSensor.iaqAccuracy;
 
-  // // Inyección de la caché del clima exterior de Pamplona
-  // doc["clima_exterior"]["temperatura"] = extTemp;
-  // doc["clima_exterior"]["humedad"] = extHum;
-  // doc["clima_exterior"]["presion"] = extPres;
-  // doc["clima_exterior"]["presion_mar"] = extPresMar;
-  // doc["clima_exterior"]["rafaga"] = extVelMax;
-
   String payload;
   serializeJson(doc, payload);
 

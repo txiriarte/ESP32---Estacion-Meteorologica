@@ -3,33 +3,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const CACHE_KEY_PREFIX = '@aemet_cache_';
 
-/**
- * Comprueba si toca pedir datos nuevos a la AEMET basándose en tu criterio:
- * Cada nueva hora a partir del minuto 35.
- */
-// function tocaActualizar(timestampGuardado, idemaGuardado, idemaActual) {
-//   if (!timestampGuardado) return true;
-
-//   // ¡LA CLAVE DE LA MUDANZA!: Si te has movido de pueblo, toca actualizar YA
-//   if (idemaGuardado !== idemaActual) return true;
-
-//   const ahora = new Date();
-//   const guardado = new Date(timestampGuardado);
-
-//   // 1. Si estamos en un día o mes diferente, actualiza ya
-//   if (ahora.toDateString() !== guardado.toDateString()) return true;
-
-//   // 2. Si estamos en una hora posterior a la guardada
-//   if (ahora.getHours() > guardado.getHours()) {
-//     // Solo permitimos actualizar si ya hemos alcanzado o pasado el minuto 35 de la nueva hora
-//     return ahora.getMinutes() >= 35;
-//   }
-
-//   // 3. Si seguimos en la misma hora, no hace falta actualizar todavía
-//   return false;
-// }
-
-
 //exterior
 export const guardarClimaEnCache = async (idema, datosClima) => {
   try {

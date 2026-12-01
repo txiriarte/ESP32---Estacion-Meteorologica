@@ -33,5 +33,4 @@ export function obtenerIdemaMasCercano(latMovil, lonMovil) {
     }
   });
   return estacionCercana;
-  //return estacionCercana.idema; // Devuelve el código listo para la API de AEMET
 }

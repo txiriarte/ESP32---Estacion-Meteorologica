@@ -1,6 +1,6 @@
 # Firmware ESP32 de Estación IAQ
 
-El sketch `EstacionIAQ.ino` lee un sensor BME680 con Bosch BSEC, consulta observaciones de AEMET para la estación `9263D` y envía mediciones a Firebase Realtime Database.
+El sketch `EstacionIAQ.ino` lee un sensor BME680 con Bosch BSEC, consulta observaciones de AEMET para la estación `9263D` y envía mediciones a Firebase Realtime Database. El led parpadeante suministra corriente suficiente para que powerbank no se desconecte, al detectar baja señal.
 
 ## Hardware y software
 
@@ -9,7 +9,15 @@ El sketch `EstacionIAQ.ino` lee un sensor BME680 con Bosch BSEC, consulta observ
 - LED de estado en GPIO 14.
 - Arduino core para ESP32, biblioteca Bosch BSEC y ArduinoJson.
 
-Falta completar el diagrama de cableado con los pines SDA/SCL y la alimentación concretos de la placa.
+### Montaje de referencia
+
+![Prototipo con ESP32 y sensor BME680 montados en una protoboard](../../pictures/montaje.jpg)
+
+Diagrama de conexiones del firmware:
+
+![Diagrama de cableado del ESP32, BME680 y LED de actividad](cableado.svg)
+
+El firmware usa el bus I²C predeterminado del ESP32 Arduino: SDA en GPIO 21 y SCL en GPIO 22. Opcionalmente, conecta CS/CSB y SDO del BME680 a 3,3 V para seleccionar I²C y la dirección alta `0x77`; esto coincide con `BME68X_I2C_ADDR_HIGH`. El LED opcional va a GPIO 14 con una resistencia en serie. La foto es una referencia del prototipo; comprueba el pinout de tu placa y módulo antes de cablear.
 
 ## Configuración
 

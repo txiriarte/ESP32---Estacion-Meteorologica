@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Cableado del ESP32, BME680 y LED de actividad</title>
+  <desc id="desc">Conexiones I2C del BME680 a un ESP32-WROOM-32 y circuito del LED de actividad en GPIO14.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #e5e7eb; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #aab4c5; }
+      .head { font-size: 22px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 600; }
+      .small { font-size: 15px; fill: #cbd5e1; }
+      .tiny { font-size: 13px; fill: #aab4c5; }
+      .card { fill: #111827; stroke: #334155; stroke-width: 2; }
+      .pin { fill: #0b1220; stroke: #64748b; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="24" fill="#070b16" />
+  <text x="56" y="58" class="title">Cableado de referencia · ESP32 + BME680</text>
+  <text x="56" y="88" class="subtitle">Basado en ESP32-WROOM-32, el firmware del proyecto y el montaje fotografiado</text>
+
+  <rect x="55" y="125" width="430" height="390" rx="18" class="card" />
+  <text x="85" y="170" class="head">ESP32-WROOM-32</text>
+  <text x="85" y="198" class="small">Pines usados por este proyecto</text>
+
+  <g class="label">
+    <text x="95" y="256">3V3</text>
+    <text x="95" y="326">GND</text>
+    <text x="95" y="396">GPIO 21 · SDA</text>
+    <text x="95" y="466">GPIO 22 · SCL</text>
+  </g>
+  <g>
+    <circle cx="455" cy="250" r="8" class="pin" />
+    <circle cx="455" cy="320" r="8" class="pin" />
+    <circle cx="455" cy="390" r="8" class="pin" />
+    <circle cx="455" cy="460" r="8" class="pin" />
+  </g>
+
+  <rect x="715" y="125" width="430" height="390" rx="18" class="card" />
+  <text x="745" y="170" class="head">Módulo BME680</text>
+  <text x="745" y="198" class="small">Modo I²C · dirección 0x77</text>
+  <g class="label">
+    <text x="770" y="256">VCC / 3V</text>
+    <text x="770" y="326">GND</text>
+    <text x="770" y="396">SDA</text>
+    <text x="770" y="466">SCL</text>
+  </g>
+  <g>
+    <circle cx="735" cy="250" r="8" class="pin" />
+    <circle cx="735" cy="320" r="8" class="pin" />
+    <circle cx="735" cy="390" r="8" class="pin" />
+    <circle cx="735" cy="460" r="8" class="pin" />
+  </g>
+
+  <path d="M463 250 H727" stroke="#ef4444" stroke-width="5" fill="none" />
+  <path d="M463 320 H727" stroke="#94a3b8" stroke-width="5" fill="none" />
+  <path d="M463 390 H727" stroke="#22d3ee" stroke-width="5" fill="none" />
+  <path d="M463 460 H727" stroke="#facc15" stroke-width="5" fill="none" />
+
+  <rect x="55" y="545" width="1090" height="76" rx="14" fill="#142238" stroke="#334155" stroke-width="2" />
+  <text x="82" y="577" class="label">Selección del bus y dirección:</text>
+  <text x="82" y="603" class="small">Conecta CS/CSB y SDO del módulo a 3V3. CSB selecciona I²C; SDO alto selecciona la dirección 0x77 usada por el firmware.</text>
+
+  <rect x="55" y="642" width="1090" height="78" rx="14" fill="#111827" stroke="#334155" stroke-width="2" />
+  <text x="82" y="673" class="label">LED de actividad (opcional)</text>
+  <text x="380" y="692" class="label" fill="#ef4444">GPIO 14</text>
+  <path d="M480 686 H565" stroke="#ef4444" stroke-width="5" fill="none" />
+  <rect x="575" y="669" width="150" height="34" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="593" y="692" class="small">220–330 Ω</text>
+  <path d="M725 686 H790" stroke="#f59e0b" stroke-width="5" fill="none" />
+  <path d="M807 670 L837 686 L807 702 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2" />
+  <path d="M842 670 V702" stroke="#bbf7d0" stroke-width="3" />
+  <path d="M845 686 H910" stroke="#94a3b8" stroke-width="5" fill="none" />
+  <text x="925" y="692" class="label">GND</text>
+  <text x="82" y="706" class="tiny">Ánodo hacia GPIO 14; cátodo hacia GND. Coloca la resistencia en serie.</text>
+</svg>

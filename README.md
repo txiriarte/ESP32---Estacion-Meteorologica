@@ -1,6 +1,15 @@
 # Estación IAQ
 
-Aplicación móvil para consultar las mediciones del sensor y datos meteorológicos.
+Aplicación móvil para consultar las mediciones del sensor ESP32 y datos meteorológicos. Sensor envía datos a firebase (creada por usuario) autenticado con clave secreta. Está pensada para que usuario tenga acceso a panel de grafana creado por él. De momento, la referencia de ubicación está configurada para Pamplona y en caso de usar GPS, busca estación más cercana de Navarra.
+
+## Capturas de la app
+
+<p align="center">
+  <img src="pictures/app1.jpg" alt="Pantalla de estación con mediciones IAQ e interior" width="180">
+  <img src="pictures/app11.jpg" alt="Mediciones interiores y datos meteorológicos exteriores" width="180">
+  <img src="pictures/app2.jpg" alt="Pantalla con criterios y rangos IAQ" width="180">
+  <img src="pictures/app3.jpg" alt="Explicación de las métricas IAQ y acceso al histórico de Grafana" width="180">
+</p>
 
 ## Requisitos
 
@@ -17,13 +26,19 @@ Abre `comun/config.js` y sustituye los cuatro valores de ejemplo por los tuyos a
 npm ci
 ```
 
-No subas tus credenciales a GitHub. Los valores incluidos en la app compilada pueden extraerse del APK; usa credenciales de prueba y limita los permisos de Firebase.
-
 ## Ejecutar
+
+Para comprobar app en desarrollo o para uso sin instalación se puede instalar Expo Go en android o ios y escanear el código QR lanzando:
 
 ```sh
 npm start
 ```
+En máquina virtual puede que sea necesario configurar un adaptador de red en puente o equivalente, verificando que el host tiene conectividad con el guest. Para lanzar, pueden hacer falta comando de este tipo:
+
+```sh
+REACT_NATIVE_PACKAGER_HOSTNAME= "dir_ip_vm" npx expo start --lan --clear
+```
+
 
 ## Compilar APK Android
 

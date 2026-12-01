@@ -25,12 +25,6 @@ export function formatRounded(value, fallback = '--') {
   return Number.isFinite(value) ? String(Math.round(value)) : fallback;
 }
 
-// export function findLatestWeather(records) {
-//   return [...records]
-//     .reverse()
-//     .find((record) => record.clima_exterior?.temperatura !== undefined)
-//     ?.clima_exterior ?? null;
-// }
 
 
 
