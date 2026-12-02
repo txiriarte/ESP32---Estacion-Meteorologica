@@ -22,7 +22,7 @@ La ruta `mediciones_iaq` contiene `time`, `temp`, `humidity`, `pressure_local`, 
 
 Usa `time` como campo temporal de los paneles. Para mostrar todo el histórico, no añadas el parámetro `limitToLast=1` que usa la app al consultar el último dato.
 
-Ejemplo de dashboard con datos de calidad del aire, consumo de perfume y temperaturas:
+Ejemplo de dashboard con datos de calidad del aire, efecto perfume y temperaturas:
 
 ![Dashboard de ejemplo de Grafana con métricas IAQ y temperatura](../pictures/ejemplo_dashboard.png)
 
@@ -39,8 +39,6 @@ No uses en una demo pública una credencial de administrador o una clave de larg
 ![Configuración de autenticación de la fuente Infinity mediante un parámetro de consulta](../pictures/configuracion_fuente.png)
 
 ## 4. Compartir el dashboard
-
-Después de crear los paneles, exporta el dashboard como JSON y guárdalo en esta carpeta. Al importarlo, quien clone el repo deberá seleccionar su propia fuente de datos Infinity. No incluyas credenciales en el JSON.
 
 La configuración de alertas y sus destinos de notificación también pertenece a cada instancia de Grafana; exporta y documenta esas reglas por separado si forman parte de la demo. Nunca publiques tokens de Telegram, chat IDs ni webhooks.
 

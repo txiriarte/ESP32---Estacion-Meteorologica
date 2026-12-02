@@ -33,7 +33,7 @@ Para comprobar app en desarrollo o para uso sin instalación se puede instalar E
 ```sh
 npm start
 ```
-En máquina virtual puede que sea necesario configurar un adaptador de red en puente o equivalente, verificando que el host tiene conectividad con el guest. Para lanzar, pueden hacer falta comando de este tipo:
+En máquina virtual puede que sea necesario configurar un adaptador de red en puente o equivalente, verificando que el host tiene conectividad con el guest. Para lanzar, pueden hacer falta comandos de este tipo:
 
 ```sh
 REACT_NATIVE_PACKAGER_HOSTNAME= "dir_ip_vm" npx expo start --lan --clear
